@@ -562,3 +562,105 @@ a.experience-card__company:hover {
     padding: 1.75rem;
   }
 }
+
+/* Interactive Demo Trigger Buttons */
+.btn-demo-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: all 0.25s ease;
+  width: 100%;
+  margin-top: auto;
+  cursor: pointer;
+}
+
+.btn-demo-trigger:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.btn-demo-trigger.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 0 15px var(--glow);
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.highlight-card--active {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.03), inset 0 0 15px var(--glow);
+}
+
+/* Floating Active Preview banner */
+.preview-reset-banner {
+  position: fixed;
+  top: 6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 16, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--accent);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 15px var(--glow);
+  pointer-events: auto;
+  animation: slide-down 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slide-down {
+  from { transform: translate(-50%, -20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.preview-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.preview-indicator strong {
+  color: var(--accent-2);
+}
+
+.btn-preview-close {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: white;
+  background: var(--accent);
+  border: none;
+  transition: opacity 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.btn-preview-close:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+

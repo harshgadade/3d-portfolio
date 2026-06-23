@@ -1,7 +1,19 @@
 import { motion } from 'framer-motion'
 import { experience, highlights } from '../../data/portfolio'
 
-export default function WorkExperience() {
+const previewMap = {
+  'Interactive 3D Systems': 'shapes',
+  'MIRA Software Suite': 'printing',
+  'Angular Web Applications': 'uicards',
+}
+
+const previewLabels = {
+  shapes: 'Launch Physics Sandbox',
+  printing: 'Simulate 3D Printing',
+  uicards: 'Render 3D UI Mockup',
+}
+
+export default function WorkExperience({ activePreview, setActivePreview }) {
   return (
     <section id="experience" className="section experience">
       <motion.div
@@ -71,27 +83,58 @@ export default function WorkExperience() {
       </motion.h3>
 
       <div className="highlights__grid">
-        {highlights.map((item, i) => (
-          <motion.article
-            key={item.title}
-            className="highlight-card glass-card"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.6, delay: i * 0.08 }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
-          >
-            <div className="highlight-card__dot" style={{ background: item.color }} />
-            <h4 className="highlight-card__title">{item.title}</h4>
-            <p className="highlight-card__desc">{item.description}</p>
-            <ul className="highlight-card__tags">
-              {item.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-          </motion.article>
-        ))}
+        {highlights.map((item, i) => {
+          const previewId = previewMap[item.title]
+          const isActive = activePreview === previewId
+
+          return (
+            <motion.article
+              key={item.title}
+              className={`highlight-card glass-card ${isActive ? 'highlight-card--active' : ''}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+            >
+              <div className="highlight-card__dot" style={{ background: item.color }} />
+              <h4 className="highlight-card__title">{item.title}</h4>
+              <p className="highlight-card__desc">{item.description}</p>
+              
+              <ul className="highlight-card__tags" style={{ marginBottom: previewId ? '1.25rem' : 0 }}>
+                {item.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+
+              {previewId && (
+                <button
+                  className={`btn-demo-trigger ${isActive ? 'active' : ''}`}
+                  onClick={() => setActivePreview(isActive ? null : previewId)}
+                >
+                  <span>{isActive ? 'Close 3D Demo' : previewLabels[previewId]}</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ marginLeft: '6px', transform: isActive ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s' }}
+                  >
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </button>
+              )}
+            </motion.article>
+          )
+        })}
       </div>
     </section>
   )
 }
+
