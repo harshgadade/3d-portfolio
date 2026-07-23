@@ -3,13 +3,11 @@ import { experience, highlights } from '../../data/portfolio'
 
 const previewMap = {
   'Interactive 3D Systems': 'shapes',
-  'MIRA Software Suite': 'printing',
   'Angular Web Applications': 'uicards',
 }
 
 const previewLabels = {
   shapes: 'Launch Physics Sandbox',
-  printing: 'Simulate 3D Printing',
   uicards: 'Render 3D UI Mockup',
 }
 

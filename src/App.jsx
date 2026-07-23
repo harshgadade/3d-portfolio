@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Scene3D from './components/Scene3D'
 import Navigation from './components/Navigation'
-import ControlPanel from './components/ControlPanel'
+
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import WorkExperience from './components/sections/WorkExperience'
@@ -17,11 +17,11 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('hero')
 
   // Interactive controls state
-  const [theme, setTheme] = useState('cosmic')
-  const [geometry, setGeometry] = useState('icosahedron')
-  const [wireframe, setWireframe] = useState(false)
-  const [particleDensity, setParticleDensity] = useState('medium')
-  const [rotationSpeed, setRotationSpeed] = useState(1)
+  const theme = 'cosmic'
+  const geometry = 'icosahedron'
+  const wireframe = false
+  const particleDensity = 'medium'
+  const rotationSpeed = 1
   const [activePreview, setActivePreview] = useState(null)
 
   // Sync theme colors with CSS custom properties
@@ -82,24 +82,10 @@ export default function App() {
 
       <Navigation activeSection={activeSection} />
 
-      <ControlPanel
-        theme={theme}
-        setTheme={setTheme}
-        geometry={geometry}
-        setGeometry={setGeometry}
-        wireframe={wireframe}
-        setWireframe={setWireframe}
-        particleDensity={particleDensity}
-        setParticleDensity={setParticleDensity}
-        rotationSpeed={rotationSpeed}
-        setRotationSpeed={setRotationSpeed}
-      />
-
       {activePreview && (
         <div className="preview-reset-banner">
           <span className="preview-indicator">
             Viewing: <strong>{
-              activePreview === 'printing' ? '3D Printing' :
               activePreview === 'shapes' ? 'Physics Sandbox' :
               '3D UI Mockup'
             }</strong>

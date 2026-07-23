@@ -57,12 +57,6 @@ export const highlights = [
     color: '#818cf8',
   },
   {
-    title: 'MIRA Software Suite',
-    description: 'Contributing to 3D printing, scanning, and analysis tools including Dravya — automated investment casting tree planning software.',
-    tags: ['3D Visualization', 'WebGL', 'Optimization'],
-    color: '#22d3ee',
-  },
-  {
     title: 'Angular Web Applications',
     description: 'Built responsive, API-driven frontend applications with optimized UI components and smooth user flows.',
     tags: ['Angular', 'API Integration', 'UI/UX'],
